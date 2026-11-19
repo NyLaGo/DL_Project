@@ -44,6 +44,7 @@ Or open the notebooks in Google Colab (no installation needed).
 .
 ├── README.md
 ├── requirements.txt
+├── docs/          # documents (project proposal and etc)
 ├── notebooks/     # experiments (one notebook per team member)
 ├── src/           # shared code: data loading, model builder, training, plots
 ├── results/       # tables (CSV) and figures (PNG) used in the report
@@ -51,12 +52,6 @@ Or open the notebooks in Google Colab (no installation needed).
 ```
 
 Update this section if the layout changes.
-
-## How to run
-
-1. Open `notebooks/00_starter.ipynb` and run all cells from top to bottom.
-2. Settings (vocabulary size, sequence length, epochs, seeds) are defined at the top
-   of the notebook, so every experiment uses the same ones.
 
 ## Results
 
