@@ -19,51 +19,35 @@ architecture, data split, number of epochs and seeds. Then compare:
 - classification accuracy on the 25,000-review test set
 - the gap between training loss and validation loss across epochs
 
-## Dataset
+## Run the notebook
 
-[IMDB Movie Reviews](https://keras.io/api/datasets/imdb/): 50,000 highly polar
-reviews (25,000 train / 25,000 test). It is downloaded automatically by Keras the
-first time you run the code, so it is not stored in this repo.
-
-## Setup
+From the repository root, set up the environment and launch Jupyter.
 
 ```bash
-git clone <repo-url>
-cd <repo-folder>
-python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-jupyter notebook
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+jupyter notebook notebooks/dl_project_imdb_dropout.ipynb
 ```
 
-Or open the notebooks in Google Colab (no installation needed).
+Select **Run All** to regenerate the tables and figures from the 163 saved run records. The notebook finds the project root automatically and writes its outputs under `outputs/`. The default workflow runs offline and needs only the saved logs.
 
-## Repository structure
+To train missing configurations, set `TRAIN_MISSING = True` in the setup cell and run all cells. The notebook checks `RUN_DIR` before loading IMDb. To repeat the full study independently, also set `RUN_DIR = ROOT / "outputs" / "fresh-runs"`. Reusing that directory resumes interrupted training. Enable `RUN_TRANSFORMER` to include the four optional transformer configurations.
 
-```
-.
-├── README.md
-├── requirements.txt
-├── docs/          # documents (project proposal and etc)
-├── notebooks/     # experiments (one notebook per team member)
-├── src/           # shared code: data loading, model builder, training, plots
-├── results/       # tables (CSV) and figures (PNG) used in the report
-└── report/        # proposal and final report
-```
+## Project layout
 
-Update this section if the layout changes.
+| Path | Contents |
+|---|---|
+| `notebooks/dl_project_imdb_dropout.ipynb` | Experiment settings, comparisons, tables and figures |
+| `src/data.py` | Raw IMDb download, text encoding, cache and train/validation split |
+| `src/models.py` | Model architectures and dropout placement |
+| `src/training.py` | Training, early stopping, evaluation and resumable run logs |
+| `results/` | Recorded runs and published tables and figures |
+| `docs/` | Project proposal and presentation |
+| `outputs/` | Locally generated tables and figures |
 
-## Results
+## Dataset and results
 
-_To be filled in._
+The study uses the Stanford IMDb dataset with 25,000 labeled training reviews and 25,000 test reviews. The original experiment fits the vocabulary on all 25,000 training reviews before reserving 5,000 for validation with seed 42. The smaller training sets are nested subsets of the remaining 20,000. [IMDb dataset](https://ai.stanford.edu/~amaas/data/sentiment/)
 
-| Model | Test accuracy (mean ± std) | Final train/val loss gap (mean ± std) |
-|---|---|---|
-| Baseline (no dropout) | | |
-| Dropout (p = 0.5) | | |
-
-## Reproducibility
-
-- Fixed train/validation split (seed 42), same for all models.
-- Each configuration is run with several random seeds (0, 1, 2).
-- The test set is used only for final reporting, never for tuning.
+After 20 epochs, mean test accuracy across three matched seeds was **81.68%** for the baseline dense network and **83.17%** with 50% dropout. The sweeps also ranked configurations on this shared test set. Treat those rankings as exploratory.

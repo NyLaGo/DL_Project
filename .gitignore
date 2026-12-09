@@ -1,1 +1,8 @@
 .venv/
+__pycache__/
+.ipynb_checkpoints/
+/data/
+/imdb_seq.npz
+/imdb_seq.npz.lock
+/outputs/
+/results/*.jsonl.lock
