@@ -6,13 +6,15 @@ HIDDEN_DEPTH = {"flat": 2, "gap": 2, "cnn": 1, "gru": 1, "lstm": 1, "trf": 1}
 
 
 def build_model(*, arch="flat", dropout=0.0, placement="both", seed=0,
-                width=128, depth=None, lr=1e-3, embed_dim=64):
+                width=128, depth=None, lr=1e-3, embed_dim=64, encoder_width=None):
     """Build a classifier with explicit dropout seeds for paired comparisons."""
     from tensorflow import keras
     from tensorflow.keras import layers
 
     if arch not in HIDDEN_DEPTH:
         raise ValueError(f"Unknown architecture: {arch}")
+    if encoder_width is not None and arch not in ("cnn", "gru"):
+        raise ValueError("Only the CNN and GRU support a configurable encoder width.")
     if placement not in ("both", "input", "hidden", "word", "emb"):
         raise ValueError(f"Unknown dropout placement: {placement}")
     if depth is None:
@@ -30,12 +32,12 @@ def build_model(*, arch="flat", dropout=0.0, placement="both", seed=0,
     elif arch == "gap":
         x = layers.GlobalAveragePooling1D()(x)
     elif arch == "cnn":
-        x = layers.Conv1D(128, 5, activation="relu")(x)
+        x = layers.Conv1D(128 if encoder_width is None else encoder_width, 5, activation="relu")(x)
         x = layers.GlobalMaxPooling1D()(x)
     elif arch == "lstm":
         x = layers.LSTM(64)(x)
     elif arch == "gru":
-        x = layers.GRU(94)(x)
+        x = layers.GRU(94 if encoder_width is None else encoder_width)(x)
     elif arch == "trf":
         positions = layers.Embedding(MAX_LEN, embed_dim)(keras.ops.arange(MAX_LEN))
         x = x + positions

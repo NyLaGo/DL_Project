@@ -1,0 +1,211 @@
+{
+  "validation_examples": 5000,
+  "verified_checkpoints": 24,
+  "new_epochs": 74,
+  "checks": [
+    "shared split and vocabulary hashes",
+    "identical initial embedding values per seed",
+    "identical initial weights within dropout pairs",
+    "dropout layer follows embeddings",
+    "minimum-loss epoch and patience",
+    "new run log completion",
+    "checkpoint hashes and finite weights",
+    "full validation replay"
+  ],
+  "max_accuracy_difference": 0.0,
+  "max_loss_difference": 0.0,
+  "results": [
+    {
+      "size": "small",
+      "run": "cnn_p00_s0",
+      "epochs": 5,
+      "best_epoch": 2,
+      "accuracy_error": 0.0,
+      "loss_error": 0.0
+    },
+    {
+      "size": "small",
+      "run": "cnn_p50_s0",
+      "epochs": 6,
+      "best_epoch": 3,
+      "accuracy_error": 0.0,
+      "loss_error": 0.0
+    },
+    {
+      "size": "small",
+      "run": "gru_p00_s0",
+      "epochs": 7,
+      "best_epoch": 4,
+      "accuracy_error": 0.0,
+      "loss_error": 0.0
+    },
+    {
+      "size": "small",
+      "run": "gru_p50_s0",
+      "epochs": 7,
+      "best_epoch": 4,
+      "accuracy_error": 0.0,
+      "loss_error": 0.0
+    },
+    {
+      "size": "large",
+      "run": "cnn_p00_s0",
+      "epochs": 5,
+      "best_epoch": 2,
+      "accuracy_error": 0.0,
+      "loss_error": 0.0
+    },
+    {
+      "size": "large",
+      "run": "cnn_p50_s0",
+      "epochs": 6,
+      "best_epoch": 3,
+      "accuracy_error": 0.0,
+      "loss_error": 0.0
+    },
+    {
+      "size": "large",
+      "run": "gru_p00_s0",
+      "epochs": 7,
+      "best_epoch": 4,
+      "accuracy_error": 0.0,
+      "loss_error": 0.0
+    },
+    {
+      "size": "large",
+      "run": "gru_p50_s0",
+      "epochs": 7,
+      "best_epoch": 4,
+      "accuracy_error": 0.0,
+      "loss_error": 0.0
+    },
+    {
+      "size": "small",
+      "run": "cnn_p00_s1",
+      "epochs": 5,
+      "best_epoch": 2,
+      "accuracy_error": 0.0,
+      "loss_error": 0.0
+    },
+    {
+      "size": "small",
+      "run": "cnn_p50_s1",
+      "epochs": 6,
+      "best_epoch": 3,
+      "accuracy_error": 0.0,
+      "loss_error": 0.0
+    },
+    {
+      "size": "small",
+      "run": "gru_p00_s1",
+      "epochs": 5,
+      "best_epoch": 2,
+      "accuracy_error": 0.0,
+      "loss_error": 0.0
+    },
+    {
+      "size": "small",
+      "run": "gru_p50_s1",
+      "epochs": 7,
+      "best_epoch": 4,
+      "accuracy_error": 0.0,
+      "loss_error": 0.0
+    },
+    {
+      "size": "large",
+      "run": "cnn_p00_s1",
+      "epochs": 5,
+      "best_epoch": 2,
+      "accuracy_error": 0.0,
+      "loss_error": 0.0
+    },
+    {
+      "size": "large",
+      "run": "cnn_p50_s1",
+      "epochs": 5,
+      "best_epoch": 2,
+      "accuracy_error": 0.0,
+      "loss_error": 0.0
+    },
+    {
+      "size": "large",
+      "run": "gru_p00_s1",
+      "epochs": 5,
+      "best_epoch": 2,
+      "accuracy_error": 0.0,
+      "loss_error": 0.0
+    },
+    {
+      "size": "large",
+      "run": "gru_p50_s1",
+      "epochs": 5,
+      "best_epoch": 2,
+      "accuracy_error": 0.0,
+      "loss_error": 0.0
+    },
+    {
+      "size": "small",
+      "run": "cnn_p00_s2",
+      "epochs": 5,
+      "best_epoch": 2,
+      "accuracy_error": 0.0,
+      "loss_error": 0.0
+    },
+    {
+      "size": "small",
+      "run": "cnn_p50_s2",
+      "epochs": 7,
+      "best_epoch": 4,
+      "accuracy_error": 0.0,
+      "loss_error": 0.0
+    },
+    {
+      "size": "small",
+      "run": "gru_p00_s2",
+      "epochs": 6,
+      "best_epoch": 3,
+      "accuracy_error": 0.0,
+      "loss_error": 0.0
+    },
+    {
+      "size": "small",
+      "run": "gru_p50_s2",
+      "epochs": 8,
+      "best_epoch": 5,
+      "accuracy_error": 0.0,
+      "loss_error": 0.0
+    },
+    {
+      "size": "large",
+      "run": "cnn_p00_s2",
+      "epochs": 5,
+      "best_epoch": 2,
+      "accuracy_error": 0.0,
+      "loss_error": 0.0
+    },
+    {
+      "size": "large",
+      "run": "cnn_p50_s2",
+      "epochs": 7,
+      "best_epoch": 4,
+      "accuracy_error": 0.0,
+      "loss_error": 0.0
+    },
+    {
+      "size": "large",
+      "run": "gru_p00_s2",
+      "epochs": 4,
+      "best_epoch": 1,
+      "accuracy_error": 0.0,
+      "loss_error": 0.0
+    },
+    {
+      "size": "large",
+      "run": "gru_p50_s2",
+      "epochs": 5,
+      "best_epoch": 2,
+      "accuracy_error": 0.0,
+      "loss_error": 0.0
+    }
+  ]
+}

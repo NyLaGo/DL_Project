@@ -21,9 +21,11 @@ architecture, data split, number of epochs and seeds. Then compare:
 
 ## Follow-up for the professor’s feedback
 
-[Start here for validation-only model selection](notebooks/imdb_dropout_followup.ipynb). Run all cells to view the 36-run comparison, seed-specific stopping epochs and selected model. The follow-up fits a new vocabulary on 20,000 training reviews and evaluates checkpoints on 5,000 validation reviews.
+[Start here for model selection and the matched CNN–GRU comparison](notebooks/imdb_dropout_followup.ipynb). Run all cells to read both experiments from the saved results. The follow-up fits a new vocabulary on 20,000 training reviews and evaluates checkpoints on 5,000 validation reviews.
 
 The metrics, vocabulary and checkpoint index live in [results/followup](results/followup/). To train or resume the grid, activate the environment and run `python -m src.selection`. The first run downloads the raw Stanford archive into `data/`. The follow-up cache is independent of the original notebook.
+
+Step 2 pairs the 128-filter CNN and 94-unit GRU from Step 1 with a second comparison using a 64-filter CNN and a 58-unit GRU. Run `python -m src.capacity` to train or resume the 12 smaller-model runs. Run `python -m src.capacity --summarize-only` to rebuild the [paired results](results/followup/capacity/) from the 24 saved checkpoints and their metrics.
 
 ## Run the notebook
 

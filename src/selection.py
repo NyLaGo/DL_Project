@@ -112,32 +112,35 @@ def restore(record):
     if digest(path) != record["checkpoint_sha256"]:
         raise ValueError(f"Checkpoint hash mismatch: {path}")
     model = build_model(arch=record["architecture"], dropout=record["dropout"], placement="emb",
-                        seed=record["seed"])
+                        seed=record["seed"], encoder_width=record.get("encoder_width"))
     model.optimizer.build(model.trainable_variables)
     model.load_weights(path)
     return model
 
 
-def train(arch, rate, seed, data, info):
+def train(arch, rate, seed, data, info, *, run_dir=RESULTS, encoder_width=None):
     from tensorflow import keras
 
     name = run_name(arch, rate, seed)
-    logs = RESULTS / "runs"
-    weights = RESULTS / "checkpoints"
-    logs.mkdir(exist_ok=True)
+    logs = run_dir / "runs"
+    weights = run_dir / "checkpoints"
+    logs.mkdir(parents=True, exist_ok=True)
     weights.mkdir(exist_ok=True)
     record_path = logs / f"{name}.json"
     with FileLock(str(record_path) + ".lock"):
         if record_path.exists():
             record = json.loads(record_path.read_text())
             path = RESULTS / record["checkpoint"]
-            if record["protocol"] != PROTOCOL or record["cache_sha256"] != info["cache_sha256"]:
+            if (record["protocol"] != PROTOCOL or record["cache_sha256"] != info["cache_sha256"]
+                    or record.get("encoder_width") != encoder_width):
                 raise ValueError(f"Different run protocol or data at {record_path}")
             if path.exists() and digest(path) == record["checkpoint_sha256"]:
                 return
         keras.backend.clear_session()
         keras.utils.set_random_seed(seed)
-        model = build_model(arch=arch, dropout=rate, placement="emb", seed=seed)
+        model = build_model(arch=arch, dropout=rate, placement="emb", seed=seed,
+                            encoder_width=encoder_width)
+        initial_embedding = hashlib.sha256(model.layers[1].get_weights()[0].tobytes()).hexdigest()
         clock = time.monotonic()
         x, y, xv, yv = data
         print(f"Starting {name}", flush=True)
@@ -164,6 +167,9 @@ def train(arch, rate, seed, data, info):
                       val_loss=float(loss), checkpoint=str(path.relative_to(RESULTS)),
                       checkpoint_sha256=digest(path), seconds=round(time.monotonic()-clock, 2),
                       keras_version=keras.__version__, history=h)
+        record["initial_embedding_sha256"] = initial_embedding
+        if encoder_width is not None:
+            record["encoder_width"] = encoder_width
         write_json(record_path, record)
         print(f"Finished {name}: epoch {best+1}, validation accuracy {accuracy:.4f}", flush=True)
 
