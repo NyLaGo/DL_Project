@@ -1,0 +1,26 @@
+{
+  "source": "https://huggingface.co/datasets/Daksh0505/IMDB-Reviews",
+  "revision": "3d89053f4f8d2cb6e54e9f954096ce36a1b4ea78",
+  "metadata": "https://datasets.imdbws.com/title.basics.tsv.gz",
+  "metadata_sha256": "3ec5f0924a5066676ee5bb98f2a67674f4078f596427bbbeed96d0d67e62109c",
+  "seed": 42,
+  "eligible_movies_before_sampling": 101,
+  "movies": 91,
+  "reviews": 1820,
+  "original_reviews_screened": 100000,
+  "shared_12_word_candidates_removed": 24,
+  "sample_sha256": "907022740f165edba20f13d740fb266a92ad2b02b6682719170d019e8938fdad",
+  "settings": {
+    "gru": 0.7,
+    "cnn": 0.0,
+    "flat": 0.7
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "primary": "gru",
+  "metric": "mean accuracy across seeds",
+  "bootstrap_unit": "movie"
+}

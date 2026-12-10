@@ -21,13 +21,15 @@ architecture, data split, number of epochs and seeds. Then compare:
 
 ## Follow-up for the professor’s feedback
 
-[Start here for model selection and the matched CNN–GRU comparison](notebooks/imdb_dropout_followup.ipynb). Run all cells to read all three experiments from the saved results. The follow-up fits a new vocabulary on 20,000 training reviews and evaluates checkpoints on 5,000 validation reviews.
+[Start here for model selection and the matched CNN–GRU comparison](notebooks/imdb_dropout_followup.ipynb). Run all cells to read all four experiments from the saved results. The follow-up fits a new vocabulary on 20,000 training reviews and evaluates checkpoints on 5,000 validation reviews.
 
 The metrics, vocabulary and checkpoint index live in [results/followup](results/followup/). To train or resume the grid, activate the environment and run `python -m src.selection`. The first run downloads the raw Stanford archive into `data/`. The follow-up cache is independent of the original notebook.
 
 Step 2 pairs the 128-filter CNN and 94-unit GRU from Step 1 with a second comparison using a 64-filter CNN and a 58-unit GRU. Run `python -m src.capacity` to train or resume the 12 smaller-model runs. Run `python -m src.capacity --summarize-only` to rebuild the [paired results](results/followup/capacity/) from the 24 saved checkpoints and their metrics.
 
 Step 3 moves an opinion sentence from the beginning to the end of 100 constructed review pairs. Run `python -m src.position` to score them with the 18 saved Step 1 checkpoints. The [pairs, predictions and summary](results/followup/position/) are available for inspection.
+
+Step 4 evaluates nine frozen checkpoints on 1,820 fresh reviews from 91 movies. The validation-selected GRU scored 79.73%, while the CNN scored 82.29%. The [sample manifest and results](results/followup/fresh/) let the notebook run offline. To reproduce inference, run `python -m src.fresh`. It downloads missing [review files](https://huggingface.co/datasets/Daksh0505/IMDB-Reviews) into the ignored data directory and verifies the sampled texts by hash.
 
 ## Run the notebook
 
