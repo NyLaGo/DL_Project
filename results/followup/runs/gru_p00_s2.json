@@ -1,0 +1,44 @@
+{
+  "protocol": "train20k-seed42-emb64-embdrop-adam001-b128-pat3-max20-v1",
+  "cache_sha256": "256913c4dda563f224fdb2397438658c029aa3568d0da48a35d3bbc5c0c242d6",
+  "vocabulary_sha256": "6a7052239d93cac91542cf3682357687269ce674b7d031c8456bef6b891371a6",
+  "architecture": "gru",
+  "dropout": 0.0,
+  "seed": 2,
+  "params": 697409,
+  "encoder_and_head_params": 57409,
+  "epochs_run": 4,
+  "best_epoch": 1,
+  "val_accuracy": 0.8384000062942505,
+  "val_loss": 0.3773490786552429,
+  "checkpoint": "checkpoints/gru_p00_s2.weights.h5",
+  "checkpoint_sha256": "a9bb0aa1defcdb1cb7ce4d8f606a3072ba42b193a9fad432f2b65372ea38e410",
+  "seconds": 162.65,
+  "keras_version": "3.16.0",
+  "history": {
+    "accuracy": [
+      0.7220500111579895,
+      0.8851500153541565,
+      0.911300003528595,
+      0.928849995136261
+    ],
+    "loss": [
+      0.5124650597572327,
+      0.2918316125869751,
+      0.2362290471792221,
+      0.19521375000476837
+    ],
+    "val_accuracy": [
+      0.8384000062942505,
+      0.8615999817848206,
+      0.8276000022888184,
+      0.857200026512146
+    ],
+    "val_loss": [
+      0.3773490786552429,
+      0.3820016384124756,
+      0.4055965840816498,
+      0.38883069157600403
+    ]
+  }
+}

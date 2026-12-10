@@ -1,0 +1,14 @@
+{
+  "protocol": "train20k-seed42-emb64-embdrop-adam001-b128-pat3-max20-v1",
+  "archive_sha256": "c40f74a18d3b61f90feba1e17730e0d38e8b97c05fde7008942e91923d1658fe",
+  "cache_sha256": "256913c4dda563f224fdb2397438658c029aa3568d0da48a35d3bbc5c0c242d6",
+  "vocabulary_sha256": "6a7052239d93cac91542cf3682357687269ce674b7d031c8456bef6b891371a6",
+  "vocab_size": 10000,
+  "max_tokens_per_review": 200,
+  "split_seed": 42,
+  "train_size": 20000,
+  "validation_size": 5000,
+  "positive_train": 10006,
+  "positive_validation": 2494,
+  "source_order": "positive then negative; lexicographic file name within each label"
+}

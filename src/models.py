@@ -2,7 +2,7 @@
 
 from .data import MAX_LEN, VOCAB_SIZE
 
-HIDDEN_DEPTH = {"flat": 2, "gap": 2, "cnn": 1, "lstm": 1, "trf": 1}
+HIDDEN_DEPTH = {"flat": 2, "gap": 2, "cnn": 1, "gru": 1, "lstm": 1, "trf": 1}
 
 
 def build_model(*, arch="flat", dropout=0.0, placement="both", seed=0,
@@ -18,7 +18,7 @@ def build_model(*, arch="flat", dropout=0.0, placement="both", seed=0,
     if depth is None:
         depth = HIDDEN_DEPTH[arch]
     inputs = keras.Input(shape=(MAX_LEN,), dtype="int32")
-    x = layers.Embedding(VOCAB_SIZE, embed_dim, mask_zero=arch in ("gap", "lstm"))(inputs)
+    x = layers.Embedding(VOCAB_SIZE, embed_dim, mask_zero=arch in ("gap", "gru", "lstm"))(inputs)
     if placement == "word" and dropout:
         # A shared mask across embedding dimensions removes a whole token.
         x = layers.Dropout(dropout, noise_shape=(None, MAX_LEN, 1), seed=1000 * seed + 500)(x)
@@ -34,6 +34,8 @@ def build_model(*, arch="flat", dropout=0.0, placement="both", seed=0,
         x = layers.GlobalMaxPooling1D()(x)
     elif arch == "lstm":
         x = layers.LSTM(64)(x)
+    elif arch == "gru":
+        x = layers.GRU(94)(x)
     elif arch == "trf":
         positions = layers.Embedding(MAX_LEN, embed_dim)(keras.ops.arange(MAX_LEN))
         x = x + positions

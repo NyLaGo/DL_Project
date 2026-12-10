@@ -1,0 +1,38 @@
+{
+  "protocol": "train20k-seed42-emb64-embdrop-adam001-b128-pat3-max20-v1",
+  "architecture": "gru",
+  "dropout": 0.7,
+  "mean_val_accuracy": 0.8657333453496298,
+  "runs": [
+    {
+      "architecture": "gru",
+      "dropout": 0.7,
+      "seed": 0,
+      "best_epoch": 4,
+      "val_accuracy": 0.8686000108718872,
+      "checkpoint": "checkpoints/gru_p70_s0.weights.h5",
+      "checkpoint_sha256": "b1dc8ac0363bfb8bac45ec9c6637a4a2202a265f6e3263eccd41fd23b50c785e",
+      "vocabulary_sha256": "6a7052239d93cac91542cf3682357687269ce674b7d031c8456bef6b891371a6"
+    },
+    {
+      "architecture": "gru",
+      "dropout": 0.7,
+      "seed": 1,
+      "best_epoch": 3,
+      "val_accuracy": 0.8682000041007996,
+      "checkpoint": "checkpoints/gru_p70_s1.weights.h5",
+      "checkpoint_sha256": "31c398549d48a6433a730ca115d9f334a06117ccd3faf7f7151e2e138f330a64",
+      "vocabulary_sha256": "6a7052239d93cac91542cf3682357687269ce674b7d031c8456bef6b891371a6"
+    },
+    {
+      "architecture": "gru",
+      "dropout": 0.7,
+      "seed": 2,
+      "best_epoch": 2,
+      "val_accuracy": 0.8604000210762024,
+      "checkpoint": "checkpoints/gru_p70_s2.weights.h5",
+      "checkpoint_sha256": "cb22465ed1c41e6234dc582183267d86b4a62d689935a56cc95d7618b9d6a473",
+      "vocabulary_sha256": "6a7052239d93cac91542cf3682357687269ce674b7d031c8456bef6b891371a6"
+    }
+  ]
+}

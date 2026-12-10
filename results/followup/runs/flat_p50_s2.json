@@ -1,0 +1,44 @@
+{
+  "protocol": "train20k-seed42-emb64-embdrop-adam001-b128-pat3-max20-v1",
+  "cache_sha256": "256913c4dda563f224fdb2397438658c029aa3568d0da48a35d3bbc5c0c242d6",
+  "vocabulary_sha256": "6a7052239d93cac91542cf3682357687269ce674b7d031c8456bef6b891371a6",
+  "architecture": "flat",
+  "dropout": 0.5,
+  "seed": 2,
+  "params": 2295169,
+  "encoder_and_head_params": 1655169,
+  "epochs_run": 4,
+  "best_epoch": 1,
+  "val_accuracy": 0.819599986076355,
+  "val_loss": 0.40375661849975586,
+  "checkpoint": "checkpoints/flat_p50_s2.weights.h5",
+  "checkpoint_sha256": "259fa4ee5fc7bc4e4695a7eeba1f45fe81cdd08058e1923f8cd28aa47fdc1978",
+  "seconds": 14.99,
+  "keras_version": "3.16.0",
+  "history": {
+    "accuracy": [
+      0.682699978351593,
+      0.9031999707221985,
+      0.9601500034332275,
+      0.9792500138282776
+    ],
+    "loss": [
+      0.5543230772018433,
+      0.23941536247730255,
+      0.10574059933423996,
+      0.05566799268126488
+    ],
+    "val_accuracy": [
+      0.819599986076355,
+      0.8389999866485596,
+      0.8263999819755554,
+      0.8410000205039978
+    ],
+    "val_loss": [
+      0.40375661849975586,
+      0.4038640260696411,
+      0.5388129353523254,
+      0.5778802037239075
+    ]
+  }
+}

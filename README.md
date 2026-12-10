@@ -19,6 +19,12 @@ architecture, data split, number of epochs and seeds. Then compare:
 - classification accuracy on the 25,000-review test set
 - the gap between training loss and validation loss across epochs
 
+## Follow-up for the professor’s feedback
+
+[Start here for validation-only model selection](notebooks/imdb_dropout_followup.ipynb). Run all cells to view the 36-run comparison, seed-specific stopping epochs and selected model. The follow-up fits a new vocabulary on 20,000 training reviews and evaluates checkpoints on 5,000 validation reviews.
+
+The metrics, vocabulary and checkpoint index live in [results/followup](results/followup/). To train or resume the grid, activate the environment and run `python -m src.selection`. The first run downloads the raw Stanford archive into `data/`. The follow-up cache is independent of the original notebook.
+
 ## Run the notebook
 
 From the repository root, set up the environment and launch Jupyter.
